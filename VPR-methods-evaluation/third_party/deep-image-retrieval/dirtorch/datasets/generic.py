@@ -11,10 +11,7 @@ from .generic_func import *
 
 
 class ImageList(Dataset):
-    ''' Just a list of images (no labels, no query).
-
-    Input:  text file, 1 image path per row
-    '''
+    
     def __init__(self, img_list_path, root='', imgs=None):
         self.root = root
         if imgs is not None:
@@ -106,10 +103,7 @@ class ImageListLabelsQ(ImageListLabels):
 
 
 class ImagesAndLabels(ImageListLabels):
-    ''' Just a list of images with labels.
-
-    Input:  two arrays containing the text file, 1 image path and label per row (space-separated)
-    '''
+  
     def __init__(self, imgs, labels, cls_idx, root=None):
         self.root = root
         self.imgs = imgs
@@ -122,11 +116,7 @@ class ImagesAndLabels(ImageListLabels):
 
 
 class ImageListRelevants(Dataset):
-    """ A dataset composed by a list of images, a list of indices used as queries,
-        and for each query a list of relevant and junk indices (ie. Oxford-like GT format)
 
-        Input: path to the pickle file
-    """
     def __init__(self, gt_file, root=None, img_dir='jpg', ext='.jpg'):
         self.root = root
         self.img_dir = img_dir
@@ -255,10 +245,7 @@ def not_none(label):
 
 
 class ImageClusters(LabelledDataset):
-    ''' Just a list of images with labels (no query).
-
-    Input:  JSON, dict of {img_path:class, ...}
-    '''
+  
     def __init__(self, json_path, root=None, filter=not_none):
         self.root = root
         self.imgs = []
@@ -293,7 +280,6 @@ class ImageClusters(LabelledDataset):
 
 
 class NullCluster(ImageClusters):
-    ''' Select only images with null label
-    '''
+  
     def __init__(self, json_path, root=None):
         ImageClusters.__init__(self, json_path, root, lambda c: c is None)

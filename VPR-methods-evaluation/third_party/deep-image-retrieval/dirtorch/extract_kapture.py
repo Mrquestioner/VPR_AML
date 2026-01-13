@@ -5,18 +5,18 @@ from typing import Optional
 
 os.environ['DB_ROOT'] = ''
 
-from dirtorch.utils import common  # noqa: E402
-from dirtorch.utils.common import tonumpy, pool  # noqa: E402
-from dirtorch.datasets.generic import ImageList  # noqa: E402
-from dirtorch.test_dir import extract_image_features  # noqa: E402
-from dirtorch.extract_features import load_model  # noqa: E402
+from dirtorch.utils import common  
+from dirtorch.utils.common import tonumpy, pool  
+from dirtorch.datasets.generic import ImageList  
+from dirtorch.test_dir import extract_image_features  
+from dirtorch.extract_features import load_model  
 
-import kapture  # noqa: E402
-from kapture.io.csv import kapture_from_dir, get_all_tar_handlers  # noqa: E402
-from kapture.io.csv import get_feature_csv_fullpath, global_features_to_file  # noqa: E402
-from kapture.io.records import get_image_fullpath  # noqa: E402
-from kapture.io.features import get_global_features_fullpath, image_global_features_to_file  # noqa: E402
-from kapture.io.features import global_features_check_dir  # noqa: E402
+import kapture  
+from kapture.io.csv import kapture_from_dir, get_all_tar_handlers  
+from kapture.io.csv import get_feature_csv_fullpath, global_features_to_file  
+from kapture.io.records import get_image_fullpath  
+from kapture.io.features import get_global_features_fullpath, image_global_features_to_file  
+from kapture.io.features import global_features_check_dir  
 
 
 def extract_kapture_global_features(kapture_root_path: str, net, global_features_type: str,

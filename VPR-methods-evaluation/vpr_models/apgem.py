@@ -1,5 +1,3 @@
-# Part of this code are taken from https://github.com/cvg/Hierarchical-Localization
-# and https://github.com/naver/deep-image-retrieval
 
 import os
 import sys
@@ -19,10 +17,7 @@ os.environ["DB_ROOT"] = ""  # required by dirtorch
 from dirtorch.extract_features import load_model  # noqa: E402
 from dirtorch.utils import common  # noqa: E402
 
-# The DIR model checkpoints (pickle files) include sklearn.decomposition.pca,
-# which has been deprecated in sklearn v0.24
-# and must be explicitly imported with `from sklearn.decomposition import PCA`.
-# This is a hacky workaround to maintain forward compatibility.
+
 sys.modules["sklearn.decomposition.pca"] = sklearn.decomposition._pca
 
 

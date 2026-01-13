@@ -1,5 +1,4 @@
-# Model from "GSV-Cities: Toward Appropriate Supervised Visual Place Recognition" - https://arxiv.org/abs/2210.10239
-# Parts of this code are from https://github.com/amaralibey/gsv-cities
+
 
 import os
 
@@ -20,14 +19,7 @@ URL = "https://drive.google.com/drive/folders/1VYPw9uGD11NgiGFgfWueLt3noJYOIuhL"
 
 
 class ConvAP(nn.Module):
-    """Implementation of ConvAP as of https://arxiv.org/pdf/2210.10239.pdf
-
-    Args:
-        in_channels (int): number of channels in the input of ConvAP
-        out_channels (int, optional): number of channels that ConvAP outputs. Defaults to 512.
-        s1 (int, optional): spatial height of the adaptive average pooling. Defaults to 2.
-        s2 (int, optional): spatial width of the adaptive average pooling. Defaults to 2.
-    """
+   
 
     def __init__(self, in_channels, out_channels=512, s1=2, s2=2):
         super(ConvAP, self).__init__()

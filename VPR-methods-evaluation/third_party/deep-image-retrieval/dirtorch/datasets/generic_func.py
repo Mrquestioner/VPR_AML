@@ -6,20 +6,7 @@ from collections import defaultdict
 
 
 def find_and_list_classes(labels, cls_idx=None ):
-    ''' Given a list of image labels, deduce the list of classes.
-
-    Parameters:
-    -----------
-    labels : list
-        per-image labels (can be str, int, ...)
-
-    cls_idx : dict or None
-
-    Returns:
-    --------
-        classes = [class0_name, class1_name, ...]
-        cls_idx = {class_name : class_index}
-    '''
+    
     assert not isinstance(labels, set), 'labels must be ordered'
     if not cls_idx: cls_idx = {} # don't put it as default arg!!
 
@@ -44,12 +31,7 @@ def find_and_list_classes(labels, cls_idx=None ):
 
 
 def find_relevants(labels):
-    """ For each class, find the set of images from the same class.
-
-    Returns:
-    --------
-    c_relevant_idx = {class_name: [list of image indices]}
-    """
+   
     assert not isinstance(labels, set), 'labels must be ordered'
 
     # Get relevants images for each class

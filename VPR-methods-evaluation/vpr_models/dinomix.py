@@ -1,6 +1,4 @@
-# Model from "DINO-Mix: Enhancing Visual Place Recognition with Foundational Vision Model and Feature Mixing"
-# - https://arxiv.org/abs/2311.00230
-# Parts of this code are from https://github.com/GaoShuang98/DINO-Mix
+
 
 
 from typing import Literal

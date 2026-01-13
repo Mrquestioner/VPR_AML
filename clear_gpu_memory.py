@@ -1,10 +1,4 @@
-"""
-Helper script to clear GPU memory before running VPR evaluation.
-Run this script if you're getting CUDA out of memory errors.
 
-Usage:
-    python clear_gpu_memory.py
-"""
 import torch
 import gc
 import sys

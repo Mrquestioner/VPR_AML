@@ -90,18 +90,7 @@ def save_file_with_paths(query_path, preds_paths, positives_paths, output_path, 
 
 
 def save_preds(predictions, eval_ds, log_dir, save_only_wrong_preds=None, use_labels=True):
-    """For each query, save an image containing the query and its predictions,
-    and a file with the paths of the query, its predictions and its positives.
-
-    Parameters
-    ----------
-    predictions : np.array of shape [num_queries x num_preds_to_viz], with the preds
-        for each query
-    eval_ds : TestDataset
-    log_dir : Path with the path to save the predictions
-    save_only_wrong_preds : bool, if True save only the wrongly predicted queries,
-        i.e. the ones where the first pred is uncorrect (further than 25 m)
-    """
+    
     if use_labels:
         positives_per_query = eval_ds.get_positives()
 

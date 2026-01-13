@@ -1,5 +1,4 @@
-# Model from "MixVPR: Feature Mixing for Visual Place Recognition" - https://arxiv.org/abs/2303.02190
-# Parts of this code are from https://github.com/amaralibey/MixVPR
+
 
 import os
 
@@ -90,22 +89,11 @@ class MixVPR(nn.Module):
         x = F.normalize(x.flatten(1), p=2, dim=-1)
         return x
 
-### Implement ResNet-50 here for MixVPR model,
-### otherwise `self.backbone = ResNet()` will fail
-### (academic purpose)
+
 
 
 class ResNet(nn.Module):
-    """
-    ResNet-50 wrapper that keeps the torchvision model under `self.model`.
-    Many saved checkpoints expect keys like "backbone.model.*". The forward()
-    returns features from layer3 (stride 16), which for a 320x320 input produces
-    ~20x20 feature maps with 1024 channels (matches MixVPR expectations).
-
-    To be compatible with checkpoints that do NOT include parameters for layer4/fc,
-    layer4 and fc are replaced with identity modules so the model does not expect
-    parameters for them when loading state_dicts.
-    """
+    
 
     def __init__(self, pretrained=False):
         super().__init__()
@@ -120,16 +108,10 @@ class ResNet(nn.Module):
             # fallback for torchvision versions using `pretrained=` argument
             resnet = torchvision.models.resnet50(pretrained=pretrained)
 
-        # Keep the full ResNet model under the attribute name `model`.
-        # This matches checkpoints that have keys like "backbone.model.conv1.weight".
+     
         self.model = resnet
 
-        # The MixVPR aggregator expects features from layer3 (1024 channels).
-        # Some checkpoints were saved without layer4/fc parameters. If layer4/fc
-        # exist with parameters in our model, load_state_dict will expect their keys.
-        # Replace them with Identity modules so no parameters are required for them.
-        # This preserves the attribute names so checkpoint keys that reference
-        # "backbone.model.<...>" still match.
+
         self.model.layer4 = nn.Identity()
         self.model.fc = nn.Identity()
 

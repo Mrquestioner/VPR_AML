@@ -6,32 +6,16 @@ from collections import defaultdict
 
 
 class Dataset(object):
-    ''' Base class for a dataset. To be overloaded.
-
-        Contains:
-            - images                --> get_image(i) --> image
-            - image labels          --> get_label(i)
-            - list of image queries --> get_query(i) --> image
-            - list of query ROIs    --> get_query_roi(i)
-
-        Creation:
-            Use dataset.create( "..." ) to instanciate one.
-            db = dataset.create( "ImageList('path/to/list.txt')" )
-
-        Attributes:
-            root:       image directory root
-            nimg:       number of images == len(self)
-            nclass:     number of classes
-    '''
+    
     root = ''
     img_dir = ''
     nimg = 0
     nclass = 0
     ninstance = 0
 
-    classes = []    # all class names (len == nclass)
-    labels = []     # all image labels (len == nimg)
-    c_relevant_idx = {} # images belonging to each class (c_relevant_idx[cl_name] = [idx list])
+    classes = []   
+    labels = []    
+    c_relevant_idx = {}
 
     def __len__(self):
         return self.nimg

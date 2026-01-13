@@ -17,9 +17,7 @@ import visualizations
 import vpr_models
 from test_dataset import TestDataset
 
-# Fix for Windows/IDE socket.send() errors with tqdm
-# The socket.send() error comes from IDE terminal backend, not Python code
-# Configure tqdm to minimize terminal interaction
+
 def get_tqdm_kwargs(args):
     """Get tqdm configuration based on platform and args"""
     if args.disable_progress:

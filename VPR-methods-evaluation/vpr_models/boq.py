@@ -1,5 +1,3 @@
-# Model from "BoQ: A Place is Worth a Bag of Learnable Queries" - https://arxiv.org/abs/2405.07364
-# Parts of this code are from https://github.com/amaralibey/Bag-of-Queries
 
 
 from typing import Literal
@@ -39,17 +37,7 @@ class ResNet(nn.Module):
             unfreeze_n_blocks=1,
             crop_last_block=True,
     ):
-        """Class representing the resnet backbone used in the pipeline.
-
-        Args:
-            backbone_name (str): The architecture of the resnet backbone to instantiate.
-            pretrained (bool): Whether the model is pretrained or not.
-            unfreeze_n_blocks (int): The number of residual blocks to unfreeze (starting from the end).
-            crop_last_block (bool): Whether to crop the last residual block.
-
-        Raises:
-            ValueError: if the backbone_name corresponds to an unknown architecture.
-        """
+        
         super().__init__()
 
         self.backbone_name = backbone_name

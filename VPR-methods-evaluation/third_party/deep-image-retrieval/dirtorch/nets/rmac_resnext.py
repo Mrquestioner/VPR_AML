@@ -8,7 +8,7 @@ def l2_normalize(x, axis=-1):
 
 
 class ResNext_RMAC(nn.Module):
-    """ ResNet for RMAC (without ROI pooling)
+    """ ResNet for RMAC 
     """
     def __init__(self, backbone, out_dim=2048, norm_features=False,
                        pooling='gem', gemp=3, center_bias=0,

@@ -1,7 +1,5 @@
 """
 Utility module to set up project-local temporary directory.
-This ensures all temporary files are created in the project directory (e.g., E drive)
-instead of the system temp directory (e.g., C drive).
 """
 
 import os
@@ -10,20 +8,7 @@ from pathlib import Path
 
 
 def setup_project_temp_directory(project_root=None):
-    """
-    Set up temporary directory within the project folder to avoid filling C drive.
-    This function sets environment variables and creates the temp directory.
-    
-    Parameters
-    ----------
-    project_root : Path, optional
-        Path to project root. If None, will try to auto-detect.
-    
-    Returns
-    -------
-    Path
-        Path to the created temporary directory
-    """
+
     if project_root is None:
         # Try to find project root by looking for common project markers
         # Start from current file location

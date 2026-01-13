@@ -1,7 +1,5 @@
 ''' List all architectures at the bottom of this file.
 
-To list all available architectures, use:
-    python -m nets
 '''
 import os
 import pdb
@@ -22,17 +20,7 @@ model_names = {name for name in globals()
 
 
 def create_model(arch, pretrained='', delete_fc=False, *args, **kwargs):
-    ''' Create an empty network for RMAC.
-
-    arch : str
-        name of the function to call
-
-    kargs : list
-        mandatory arguments
-
-    kwargs : dict
-        optional arguments
-    '''
+    
     # creating model
     if arch not in model_names:
         raise NameError("unknown model architecture '%s'\nSelect one in %s" % (
@@ -65,7 +53,7 @@ def create_model(arch, pretrained='', delete_fc=False, *args, **kwargs):
 
 
 def load_pretrained_weights(net, state_dict, delete_fc=False):
-    """ Load the pretrained weights (chop the last FC layer if needed)
+    """ Load the pretrained weights 
         If layers are missing or of  wrong shape, will not load them.
     """
 

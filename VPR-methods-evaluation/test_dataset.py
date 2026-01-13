@@ -9,19 +9,7 @@ from sklearn.neighbors import NearestNeighbors
 
 
 def read_images_paths(dataset_folder):
-    """Find images within 'dataset_folder'. If the file
-    'dataset_folder'_images_paths.txt exists, read paths from such file.
-    Otherwise, use glob(). Keeping the paths in the file speeds up computation,
-    because using glob over very large folders might be slow.
-
-    Parameters
-    ----------
-    dataset_folder : str, folder containing images
-
-    Returns
-    -------
-    images_paths : list[str], paths of images within dataset_folder
-    """
+    
 
     if not os.path.exists(dataset_folder):
         raise FileNotFoundError(f"Folder {dataset_folder} does not exist")
@@ -50,16 +38,7 @@ def read_images_paths(dataset_folder):
 
 class TestDataset(data.Dataset):
     def __init__(self, database_folder, queries_folder, positive_dist_threshold=25, image_size=None, use_labels=True):
-        """Dataset with images from database and queries, used for validation and test.
-        Parameters
-        ----------
-        dataset_folder : str, should contain the path to the val or test set,
-            which contains the folders {database_folder} and {queries_folder}.
-        database_folder : str, name of folder with the database.
-        queries_folder : str, name of folder with the queries.
-        positive_dist_threshold : int, distance in meters for a prediction to
-            be considered a positive.
-        """
+       
         super().__init__()
 
         self.database_paths = read_images_paths(database_folder)

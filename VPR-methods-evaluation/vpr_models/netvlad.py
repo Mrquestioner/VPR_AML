@@ -1,5 +1,4 @@
-# Model from "NetVLAD: CNN architecture for weakly supervised place recognition" - https://arxiv.org/abs/1511.07247
-# Parts of this code are from https://github.com/cvg/Hierarchical-Localization
+
 
 import urllib.request
 from pathlib import Path

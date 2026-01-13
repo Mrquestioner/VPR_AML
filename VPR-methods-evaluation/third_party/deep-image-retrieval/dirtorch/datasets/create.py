@@ -3,15 +3,7 @@ from .generic import *
 
 
 class DatasetCreator:
-    ''' Create a dataset from a string.
 
-    dataset_cmd (str):
-        Command to execute.
-        ex: "ImageList('path/to/list.txt')"
-
-    Returns:
-        instanciated dataset.
-    '''
     def __init__(self, globs):
         for k, v in globs.items():
             globals()[k] = v
